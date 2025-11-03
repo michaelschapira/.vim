@@ -1,8 +1,254 @@
-I will try to use this git repo to have an easy way to get the same vim envrionment accross 
-servers. 
+# Modern Vim Configuration
 
-I have included the .vimrc fils in the .vim directory. 
-to use it you should create a symbolic link:
-	ln -s $HOME/.vim/.vimrc $HOME/.vimrc
+A comprehensive Vim setup optimized for **Python development** and **Kubernetes YAML** editing, with powerful file navigation and modern development tools.
 
+## Features
 
+### 🐍 Python Development
+- **Jedi-vim**: Intelligent Python autocompletion
+- **ALE**: Asynchronous linting with flake8, pylint, mypy
+- **Enhanced syntax**: Better Python syntax highlighting
+- **PEP8 compliance**: Auto-indentation and formatting support
+- **Code formatters**: Black and isort integration
+
+### ☸️ Kubernetes & YAML
+- **YAML syntax**: Enhanced YAML syntax highlighting
+- **YAML folding**: Better code organization
+- **Kubernetes snippets**: Quick k8s manifest creation
+- **Validation**: yamllint integration
+- **Quick commands**: Apply/delete resources directly from vim
+
+### 📁 File Navigation
+- **NERDTree**: Visual file explorer tree
+- **FZF**: Blazingly fast fuzzy file finder
+- **Git integration**: Fugitive and GitGutter
+- **Project-wide search**: Ripgrep integration
+
+### 🎨 Visual Enhancements
+- **Gruvbox**: Modern, eye-friendly color scheme
+- **Airline**: Beautiful status bar
+- **IndentLine**: Visual indentation guides
+- **GitGutter**: See git changes in the gutter
+
+## Installation
+
+### 1. Clone the Repository
+```bash
+git clone <your-repo-url> ~/.vim
+cd ~/.vim
+```
+
+### 2. Create Symbolic Link
+Link the .vimrc file from .vim directory to your home:
+```bash
+ln -s ~/.vim/.vimrc ~/.vimrc
+```
+
+### 3. Install vim-plug (Plugin Manager)
+The .vimrc will auto-install vim-plug on first run, but you can also install manually:
+```bash
+curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
+    https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+```
+
+### 4. Install Vim Plugins
+Open vim and run:
+```vim
+:PlugInstall
+```
+
+### 5. Install External Dependencies
+
+#### On Ubuntu/Debian:
+```bash
+# System packages
+sudo apt-get update
+sudo apt-get install -y \
+    python3-pip \
+    fzf \
+    ripgrep \
+    yamllint
+
+# Python development tools
+pip3 install --user \
+    flake8 \
+    pylint \
+    mypy \
+    black \
+    isort \
+    jedi
+```
+
+#### On macOS:
+```bash
+# Using Homebrew
+brew install fzf ripgrep yamllint python
+
+# Python development tools
+pip3 install flake8 pylint mypy black isort jedi
+```
+
+#### On Fedora/RHEL:
+```bash
+# System packages
+sudo dnf install -y \
+    python3-pip \
+    fzf \
+    ripgrep \
+    yamllint
+
+# Python development tools
+pip3 install --user flake8 pylint mypy black isort jedi
+```
+
+## Usage Guide
+
+### File Navigation
+
+#### NERDTree (File Explorer)
+- `,n` - Toggle NERDTree
+- `,f` - Find current file in NERDTree
+- Inside NERDTree:
+  - `o` - Open file
+  - `s` - Open in vertical split
+  - `i` - Open in horizontal split
+  - `m` - Show file menu (create, delete, move)
+
+#### FZF (Fuzzy Finder)
+- `,p` - Search files
+- `,b` - Search buffers
+- `,g` - Search content (ripgrep)
+- `,l` - Search lines in current buffer
+
+### Python Development
+
+#### Autocompletion
+- Type and press `<C-Space>` or start typing after `.`
+- `<Tab>` to cycle through completions
+
+#### Running Python
+- `,r` - Run current Python file
+- `<F5>` - Alternative: Run current file
+
+#### Linting & Formatting
+- `,at` - Toggle ALE (linter)
+- `,af` - Fix file with configured fixers (black, isort)
+
+### YAML & Kubernetes
+
+#### YAML Validation
+- `,y` - Validate current YAML file with yamllint
+
+#### Kubernetes Commands
+- `,k` - Apply current Kubernetes manifest (`kubectl apply -f`)
+- `,kd` - Delete current Kubernetes resource (`kubectl delete -f`)
+
+### Git Operations
+
+- `,gs` - Git status
+- `,gc` - Git commit
+- `,gp` - Git push
+- `,gl` - Git log
+
+### General Shortcuts
+
+#### Window Navigation
+- `<C-h>` - Move to left window
+- `<C-j>` - Move to bottom window
+- `<C-k>` - Move to top window
+- `<C-l>` - Move to right window
+
+#### Buffer Management
+- `,[` - Previous buffer
+- `,]` - Next buffer
+- `,d` - Delete buffer
+
+#### Misc
+- `,w` - Quick save
+- `,<space>` - Clear search highlighting
+
+## Configuration Customization
+
+### Change Color Scheme
+Edit `.vimrc` line 63:
+```vim
+colorscheme gruvbox  " Try: molokai, solarized, etc.
+```
+
+### Enable Auto-formatting on Save
+Edit `.vimrc` line 146:
+```vim
+let g:ale_fix_on_save = 1  " Change 0 to 1
+```
+
+### Adjust Python Line Length
+Edit `.vimrc` lines 89-90:
+```vim
+set textwidth=88        " Change to 79 for strict PEP8
+set colorcolumn=88      " Match textwidth
+```
+
+### Add More Plugins
+Add between lines 15-54 in `.vimrc`:
+```vim
+Plug 'username/plugin-name'
+```
+Then run `:PlugInstall` in vim.
+
+## Troubleshooting
+
+### Plugins not installing
+1. Check internet connection
+2. Run `:PlugInstall!` (with !)
+3. Check vim version: `vim --version` (needs 8.0+)
+
+### Python autocompletion not working
+1. Ensure jedi is installed: `pip3 install jedi`
+2. Check Python path: `:echo exepath('python3')`
+3. Restart vim
+
+### FZF not finding files
+1. Ensure fzf is installed: `fzf --version`
+2. For better search, install ripgrep: `rg --version`
+
+### Color scheme looks wrong
+1. Ensure terminal supports 256 colors
+2. Add to `.bashrc` or `.zshrc`:
+   ```bash
+   export TERM=xterm-256color
+   ```
+
+## Migration from Old Config
+
+This new configuration replaces the Ruby/Rails focused setup with Python/Kubernetes tools:
+
+**Removed:**
+- Ruby-specific plugins (rails.vim, rubycomplete)
+- Project.vim (replaced with NERDTree + FZF)
+- Taglist (replaced with better alternatives)
+- Vividchalk theme (replaced with Gruvbox)
+
+**Added:**
+- Modern plugin manager (vim-plug)
+- Python development suite
+- YAML/Kubernetes tools
+- Fuzzy finder (FZF)
+- Async linting (ALE)
+- Git integration (Fugitive + GitGutter)
+
+## Further Resources
+
+- [Vim Documentation](https://www.vim.org/docs.php)
+- [vim-plug](https://github.com/junegunn/vim-plug)
+- [NERDTree](https://github.com/preservim/nerdtree)
+- [FZF.vim](https://github.com/junegunn/fzf.vim)
+- [Jedi-vim](https://github.com/davidhalter/jedi-vim)
+- [ALE](https://github.com/dense-analysis/ale)
+
+## Contributing
+
+Feel free to customize this configuration for your needs. Share improvements via pull requests!
+
+## License
+
+This configuration is free to use and modify.
